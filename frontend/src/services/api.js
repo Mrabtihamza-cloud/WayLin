@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // إنشاء نسخة من axios مع الرابط الأساسي ديال الـ Backend
 const api = axios.create({
-  baseURL: 'https://way-lin-bsii.vercel.app',
+  baseURL: 'https://way-lin-bsii.vercel.app/api',
 });
 
 // دالة جلب السيارات مع الفلترة

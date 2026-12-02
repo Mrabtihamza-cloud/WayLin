@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
 import { getCars } from '../services/api';
+import CarCard from '../components/CarCard';
+import FilterBar from '../components/FilterBar';
 
 export default function Home() {
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  
+  // حالة الفلاتر (تتبدل مع كل ضغطة زر)
+  const [filters, setFilters] = useState({ type: '', minPrice: '', maxPrice: '' });
+  // حالة الفلاتر المطبقة (كتتبدل غير ملي كنضغطو على زر البحث)
+  const [appliedFilters, setAppliedFilters] = useState({});
 
+  // جلب السيارات كل مرة كيتبدل فيها appliedFilters
   useEffect(() => {
-    getCars()
+    setLoading(true);
+    getCars(appliedFilters)
       .then((response) => {
         setCars(response.data);
         setLoading(false);
@@ -17,25 +26,42 @@ export default function Home() {
         setError("حدث خطأ أثناء جلب السيارات");
         setLoading(false);
       });
-  }, []);
+  }, [appliedFilters]);
 
-  if (loading) return <h1>جاري التحميل... ⏳</h1>;
-  if (error) return <h1>{error}</h1>;
+  const handleApplyFilter = () => {
+    setAppliedFilters(filters);
+  };
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'Arial' }}>
-      <h1>🚗 WayLin - السيارات المتوفرة</h1>
-      
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
-        {cars.map((car) => (
-          <div key={car.id} style={{ border: '1px solid #ccc', padding: '15px', borderRadius: '8px', width: '250px' }}>
-            <img src={car.image_url} alt={car.name} style={{ width: '100%', height: '150px', objectFit: 'cover', borderRadius: '5px' }} />
-            <h3>{car.name}</h3>
-            <p style={{ color: '#666' }}>{car.type} | {car.transmission}</p>
-            <p style={{ fontWeight: 'bold', color: '#007bff' }}>{car.price_per_day} DH / jour</p>
+    <>
+      {/* Navbar */}
+      <nav className="navbar">
+        <h1>🚗 WayLin</h1>
+      </nav>
+
+      <div className="container">
+        {/* Filter Bar */}
+        <FilterBar 
+          filters={filters} 
+          setFilters={setFilters} 
+          onApply={handleApplyFilter} 
+        />
+
+        {/* Loading / Error */}
+        {loading && <div className="status-msg">⏳ جاري التحميل...</div>}
+        {error && <div className="status-msg" style={{ color: 'red' }}>{error}</div>}
+
+        {/* Cars Grid */}
+        {!loading && !error && (
+          <div className="cars-grid">
+            {cars.length === 0 ? (
+              <div className="status-msg">😔 لا توجد سيارات مطابقة للبحث</div>
+            ) : (
+              cars.map((car) => <CarCard key={car.id} car={car} />)
+            )}
           </div>
-        ))}
+        )}
       </div>
-    </div>
+    </>
   );
 }

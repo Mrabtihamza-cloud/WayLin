@@ -34,10 +34,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Navbar */}
-      <nav className="navbar">
-        <h1>🚗 WayLin</h1>
-      </nav>
+
 
       <div className="container">
         {/* Filter Bar */}

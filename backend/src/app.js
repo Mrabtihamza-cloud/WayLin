@@ -17,9 +17,11 @@ const allowedOrigins = [
 
 app.use(cors());
 
+app.use(express.json());
+
+
 app.use('/api/auth', authRoutes);
 
-app.use(express.json());
 
 app.get('/', (req, res) => {
   res.json({ message: '🚗 WayLin API is running!' });

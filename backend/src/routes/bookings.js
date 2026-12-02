@@ -4,6 +4,8 @@ import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-router.post('/', createBooking);
-router.get('/', getBookings); 
+// ⚠️ protect كتحمي المسار، يعني خاص الـ Token يكون صحيح
+router.post('/', protect, createBooking);
+router.get('/', protect, getBookings);
+
 export default router;

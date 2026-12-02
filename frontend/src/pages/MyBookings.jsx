@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import { getBookings } from '../services/api'; // ⚠️ استعمل هادي (ماشي axios)
 
 export default function MyBookings() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/bookings')
+    getBookings() // ⚠️ هادي هي اللي كتصيفط الـ Token
       .then((res) => {
         setBookings(res.data);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch((err) => {
+        console.error("Erreur:", err);
+        setLoading(false);
+      });
   }, []);
 
   if (loading) return <div className="status-msg">⏳ جاري التحميل...</div>;

@@ -11,9 +11,11 @@ export default function Login() {
     e.preventDefault();
     try {
       const res = await login(form);
+      // ⚠️ هنا كنحفظو الـ Token فـ LocalStorage
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
-      navigate('/'); // رجع للصفحة الرئيسية
+      
+      navigate('/');
       window.location.reload(); // باش يتحدث الـ Navbar
     } catch (err) {
       setError(err.response?.data?.error || 'خطأ في تسجيل الدخول');

@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import carsRoutes from './routes/cars.js';
 import bookingsRoutes from './routes/bookings.js';
+import authRoutes from './routes/authRoutes.js';
 
 dotenv.config();
 
@@ -26,6 +27,8 @@ app.use(cors({
   },
   credentials: true // يلا كنتي غادي تستعمل Cookies فـ المستقبل
 }));
+
+app.use('/api/auth', authRoutes);
 
 app.use(express.json());
 

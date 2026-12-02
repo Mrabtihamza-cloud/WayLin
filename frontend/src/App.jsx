@@ -4,6 +4,8 @@ import Home from './pages/Home';
 import CarDetails from './pages/CarDetails';
 import Booking from './pages/Booking';
 import MyBookings from './pages/MyBookings';
+import Login from './pages/Login'; 
+import Register from './pages/Register';
 
 function App() {
   return (

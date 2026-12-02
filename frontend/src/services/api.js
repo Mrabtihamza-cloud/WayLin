@@ -1,21 +1,33 @@
 import axios from 'axios';
 
-// إنشاء نسخة من axios مع الرابط الأساسي ديال الـ Backend
+// 1. إنشاء نسخة من axios مع الرابط الأساسي
 const api = axios.create({
-  baseURL: 'https://way-lin-bsii.vercel.app/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
 });
 
-// دالة جلب السيارات مع الفلترة
-export const getCars = (filters = {}) => {
-  return api.get('/cars', { params: filters });
-};
+// 2. إضافة Interceptor (اعتراض) باش نزيدو الـ Token مع كل طلب
+api.interceptors.request.use(
+  (config) => {
+    // كنقلبو على الـ Token فـ الـ LocalStorage
+    const token = localStorage.getItem('token');
+    
+    // يلا كان الـ Token كاين، كنزيدوه فـ الـ Headers
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
 
-// دالة جلب سيارة واحدة
-export const getCarById = (id) => {
-  return api.get(`/cars/${id}`);
-};
+// 3. تصدير الدوال اللي غادي نستعملو فـ الصفحات
+export const getCars = (filters = {}) => api.get('/cars', { params: filters });
+export const getCarById = (id) => api.get(`/cars/${id}`);
+export const createBooking = (data) => api.post('/bookings', data);
 
-// دالة إنشاء حجز
-export const createBooking = (data) => {
-  return api.post('/bookings', data);
-};
+// دوال الـ Authentication الجديدة
+export const login = (data) => api.post('/auth/login', data);
+export const register = (data) => api.post('/auth/register', data);

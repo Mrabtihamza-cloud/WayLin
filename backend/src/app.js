@@ -9,12 +9,7 @@ dotenv.config();
 const app = express();
 
 // CORS - مسموح للـ Frontend المحلي و Vercel
-app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'https://waylin-frontend.vercel.app' // ⚠️ بدل هادا بالرابط الحقيقي ديال الـ Frontend ديالك من بعد
-  ]
-}));
+app.use(cors());
 
 app.use(express.json());
 

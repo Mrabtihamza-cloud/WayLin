@@ -14,19 +14,8 @@ const allowedOrigins = [
   'https://way-lin-6lt4.vercel.app' 
 ];
 
-app.use(cors({
-  origin: function (origin, callback) {
-    // كنسمحو بالطلبات اللي ماعندهاش Origin (بحال Postman ولا curl)
-    if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.indexOf(origin) !== -1) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true // يلا كنتي غادي تستعمل Cookies فـ المستقبل
-}));
+
+app.use(cors());
 
 app.use('/api/auth', authRoutes);
 

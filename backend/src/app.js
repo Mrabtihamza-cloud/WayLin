@@ -10,7 +10,7 @@ const app = express();
 
 const allowedOrigins = [
   'http://localhost:5173', // للتطوير المحلي
-  'https://way-lin-6lt4.vercel.app' // ⚠️ الرابط ديال الـ Frontend ديالك
+  'https://way-lin-6lt4.vercel.app' 
 ];
 
 app.use(cors({

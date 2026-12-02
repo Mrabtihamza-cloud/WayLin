@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import carsRoutes from './routes/cars.js';
-import bookingsRoutes from './routes/bookings.js'; // زيد هادا
+import bookingsRoutes from './routes/bookings.js';
 
 dotenv.config();
 
@@ -16,7 +16,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/cars', carsRoutes);
-app.use('/api/bookings', bookingsRoutes); // زيد هادا
+app.use('/api/bookings', bookingsRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

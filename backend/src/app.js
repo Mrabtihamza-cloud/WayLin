@@ -8,7 +8,24 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors()); 
+const allowedOrigins = [
+  'http://localhost:5173', // للتطوير المحلي
+  'https://way-lin-6lt4.vercel.app' // ⚠️ الرابط ديال الـ Frontend ديالك
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    // كنسمحو بالطلبات اللي ماعندهاش Origin (بحال Postman ولا curl)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true // يلا كنتي غادي تستعمل Cookies فـ المستقبل
+}));
 
 app.use(express.json());
 
